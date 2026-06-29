@@ -196,56 +196,135 @@
         background: linear-gradient(145deg, #00c9a7, #007a64);
         clip-path: polygon(0 0, 50% 70%, 100% 0);
       }
+
+      /* Hamburger icon */
+      .hamburger-line {
+        display: block;
+        height: 2px;
+        width: 22px;
+        background: #e8edf2;
+        border-radius: 2px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+      #hamburger-btn[aria-expanded="true"] .line-1 {
+        transform: translateY(6px) rotate(45deg);
+      }
+      #hamburger-btn[aria-expanded="true"] .line-2 {
+        opacity: 0;
+      }
+      #hamburger-btn[aria-expanded="true"] .line-3 {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      /* Mobile menu panel */
+      #mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      #mobile-menu.open {
+        max-height: 320px;
+      }
     </style>
   </head>
   <body>
     <!-- ═══════════ NAV ═══════════ -->
-    <nav
-      class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 glass-card"
-    >
-      <div class="flex items-center gap-3">
-        <div
-          class="w-9 h-9 rounded-full bg-gradient-to-br from-teal to-gold flex items-center justify-center shadow-lg"
-        >
-          <img src="./image/sozo logoo.png" alt="logo" />
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card">
+      <div class="flex items-center justify-between px-6 sm:px-8 py-4">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-gradient-to-br from-teal to-gold flex items-center justify-center shadow-lg"
+          >
+            <img src="./image/sozo logoo.png" alt="logo" />
+          </div>
+          <div class="leading-tight">
+            <p class="font-display font-bold text-sm text-fog">Sozo</p>
+            <p class="text-[10px] text-silver uppercase tracking-widest">
+              Creative Agency
+            </p>
+          </div>
         </div>
-        <div class="leading-tight">
-          <p class="font-display font-bold text-sm text-fog">Sozo</p>
-          <p class="text-[10px] text-silver uppercase tracking-widest">
-            Creative Agency
-          </p>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#home"
+            class="nav-link text-sm font-body text-silver hover:text-teal transition-colors"
+            >Home</a
+          >
+          <a
+            href="#message"
+            class="nav-link text-sm font-body text-silver hover:text-teal transition-colors"
+            >Messages</a
+          >
+          <a
+            href="#highlights"
+            class="nav-link text-sm font-body text-silver hover:text-teal transition-colors"
+            >Highlights</a
+          >
+          <a
+            href="#gratitude"
+            class="nav-link text-sm font-body text-silver hover:text-teal transition-colors"
+            >Gratitude</a
+          >
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="#message"
+            class="hidden sm:inline-flex px-5 py-2 rounded-full text-sm font-body font-medium text-navy bg-gradient-to-r from-teal to-gold hover:opacity-90 transition-opacity shadow-md items-center gap-2"
+          >
+            Thank You <span>🤍</span>
+          </a>
+
+          <!-- Hamburger button (mobile only) -->
+          <button
+            id="hamburger-btn"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="md:hidden flex flex-col items-center justify-center gap-[5px] w-10 h-10 rounded-full border border-teal/20 bg-teal/5"
+          >
+            <span class="hamburger-line line-1"></span>
+            <span class="hamburger-line line-2"></span>
+            <span class="hamburger-line line-3"></span>
+          </button>
         </div>
       </div>
 
-      <div class="hidden md:flex items-center gap-8">
-        <a
-          href="#home"
-          class="nav-link text-sm font-body text-silver hover:text-teal transition-colors"
-          >Home</a
-        >
-        <a
-          href="#message"
-          class="nav-link text-sm font-body text-silver hover:text-teal transition-colors"
-          >Messages</a
-        >
-        <a
-          href="#highlights"
-          class="nav-link text-sm font-body text-silver hover:text-teal transition-colors"
-          >Highlights</a
-        >
-        <a
-          href="#gratitude"
-          class="nav-link text-sm font-body text-silver hover:text-teal transition-colors"
-          >Gratitude</a
-        >
+      <!-- Mobile dropdown menu -->
+      <div id="mobile-menu" class="md:hidden px-6 sm:px-8">
+        <div class="flex flex-col gap-1 pb-5 pt-1 border-t border-teal/10">
+          <a
+            href="#home"
+            class="mobile-nav-link py-3 text-sm font-body text-silver hover:text-teal transition-colors"
+            >Home</a
+          >
+          <a
+            href="#message"
+            class="mobile-nav-link py-3 text-sm font-body text-silver hover:text-teal transition-colors"
+            >Messages</a
+          >
+          <a
+            href="#highlights"
+            class="mobile-nav-link py-3 text-sm font-body text-silver hover:text-teal transition-colors"
+            >Highlights</a
+          >
+          <a
+            href="#gratitude"
+            class="mobile-nav-link py-3 text-sm font-body text-silver hover:text-teal transition-colors"
+            >Gratitude</a
+          >
+          <a
+            href="#message"
+            class="mt-2 inline-flex justify-center px-5 py-2.5 rounded-full text-sm font-body font-medium text-navy bg-gradient-to-r from-teal to-gold items-center gap-2 sm:hidden"
+          >
+            Thank You <span>🤍</span>
+          </a>
+        </div>
       </div>
-
-      <a
-        href="#message"
-        class="px-5 py-2 rounded-full text-sm font-body font-medium text-navy bg-gradient-to-r from-teal to-gold hover:opacity-90 transition-opacity shadow-md flex items-center gap-2 sm:py-2 sm:px-3 sm:text-base sm:gap 4"
-      >
-        Thank You <span>🤍</span>
-      </a>
     </nav>
 
     <!-- ═══════════ HERO ═══════════ -->
@@ -322,6 +401,7 @@
       </div>
 
       <!-- Hero card -->
+
       <div
         class="glass-card rounded-3xl px-10 py-12 max-w-2xl w-full mx-4 text-center relative z-10 shadow-2xl"
         id="hero-card"
@@ -348,6 +428,37 @@
           Read my message →
         </a>
       </div>
+      <section id="photo" class="px-4 py-16 sm:px-6 sm:py-20">
+        <div
+          class="mx-auto grid max-w-5xl gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-center"
+        >
+          <div class="reveal">
+            <p class="mb-2 text-xs uppercase tracking-[0.28em] text-teal">
+              A Little Video For Your Sight
+            </p>
+            <h2
+              class="font-display text-4xl font-bold leading-tight text-fog sm:text-5xl"
+            >
+              Don't admire too Much, watch and be Blessed
+            </h2>
+          </div>
+
+          <div>
+            <video
+              class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+              autoplay
+              muted
+              loop
+              playsinline
+            >
+              <source src="./video/my bdvideo.mp4" type="video/mp4" />
+            </video>
+
+            <!-- Color tint overlay to blend it into navy background -->
+            <div class="absolute inset-0 bg-navy/70 pointer-events-none"></div>
+          </div>
+        </div>
+      </section>
 
       <!-- Scroll hint -->
       <div
@@ -718,6 +829,29 @@
           const f = (i + 1) * 5;
           o.style.transform = `translate(${dx * f}px,${dy * f}px)`;
         });
+      });
+
+      // Hamburger menu toggle
+      const hamburgerBtn = document.getElementById("hamburger-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      function closeMobileMenu() {
+        mobileMenu.classList.remove("open");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+      }
+
+      hamburgerBtn.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("open");
+        hamburgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      // Close menu if window resizes up to desktop
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 768) closeMobileMenu();
       });
     </script>
   </body>
